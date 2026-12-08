@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asymmetric Indianapolis — PageLines</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #0b1220; --muted: #4b5563; --line: #e5e7eb; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: #fff; color: var(--ink);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  .slide { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; text-align: center; gap: 5vh; padding: 8vh 8vw;
+    background: #fff; opacity: 0; visibility: hidden; z-index: 1;
+    transition: opacity 0s .3s, visibility 0s .3s; }
+  .slide.active { opacity: 1; visibility: visible; z-index: 2; transition: opacity .3s ease; }
+  .eyebrow { font-size: 2.2vh; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-size: 10vh; font-weight: 600; letter-spacing: -.035em; line-height: 1.02; }
+  .sub { font-size: 3.4vh; color: var(--muted); font-weight: 400; }
+  .mark { height: 26vh; width: auto; }
+  .mark.small { height: 15vh; }
+  .corner { position: absolute; top: 5vh; left: 5vh; height: 6vh; }
+
+  .cover { padding: 0; background: #0b1220; }
+  .cover img { width: 100%; height: 100%; object-fit: cover; }
+
+  .logos { display: flex; align-items: center; justify-content: center; gap: 6vw; flex-wrap: wrap; }
+  .partner { display: flex; align-items: center; justify-content: center; min-width: 26vw; height: 26vh;
+    padding: 3vh 3vw; border: 1px solid var(--line); border-radius: 2.4vh; }
+  .partner.solo { min-width: 44vw; height: 34vh; }
+  .partner img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .partner .wordmark { font-size: 5.4vh; font-weight: 700; letter-spacing: -.03em; }
+  .partner.solo .wordmark { font-size: 8.5vh; }
+  .url { font-size: 2.4vh; color: var(--muted); margin-top: 2vh; }
+
+  .qr { height: 46vh; width: auto; }
+
+  ul { list-style: none; text-align: left; display: flex; flex-direction: column; gap: 2.6vh; }
+  li { font-size: 4vh; font-weight: 500; padding-left: 4.5vh; position: relative; }
+  li::before { content: ""; position: absolute; left: 0; top: 50%; width: 1.4vh; height: 1.4vh;
+    margin-top: -.7vh; border-radius: 50%; background: var(--ink); }
+
+  .count { position: fixed; right: 3vh; bottom: 2.5vh; font-size: 1.6vh; color: #9ca3af; z-index: 5;
+    font-variant-numeric: tabular-nums; }
+  body.on-cover .count { display: none; }
+</style>
+</head>
+<body>
+
+<section class="slide cover">
+  <img src="assets/indy.png" alt="Welcome to Asymmetric Indianapolis — AI Leaders and Experts. Scan to join.">
+</section>
+
+<section class="slide">
+  <img class="mark" src="assets/logo.png" alt="PageLines logo">
+  <h1>What is PageLines?</h1>
+</section>
+
+<section class="slide">
+  <img class="corner" src="assets/logo.png" alt="">
+  <p class="eyebrow">Sponsor</p>
+  <h1>Our Sponsor</h1>
+  <div>
+    <div class="partner solo" data-logo="e-gineering"><span class="wordmark">E-gineering</span></div>
+    <p class="url">e-gineering.com</p>
+  </div>
+  <p class="sub">Thank you for making tonight possible.</p>
+</section>
+
+<section class="slide">
+  <img class="corner" src="assets/logo.png" alt="">
+  <p class="eyebrow">Keep the conversation going</p>
+  <h1>Other Events &amp; Communities</h1>
+  <div class="logos">
+    <div>
+      <div class="partner" data-logo="aicollective"><span class="wordmark">The AI Collective</span></div>
+      <p class="url">aicollective.com</p>
+    </div>
+    <div>
+      <div class="partner" data-logo="operateagentic"><span class="wordmark">Operate Agentic</span></div>
+      <p class="url">operateagentic.com</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <img class="corner" src="assets/logo.png" alt="">
+  <h1>Join the app!</h1>
+  <img class="qr" src="assets/qr.png" alt="QR code to join the Asymmetric Indianapolis community">
+  <p class="sub">Scan to join the community</p>
+</section>
+
+<section class="slide">
+  <h1>Discussion Time</h1>
+  <img class="mark small" src="assets/logo.png" alt="PageLines logo">
+  <ul>
+    <li>What&rsquo;s working for you?</li>
+    <li>What challenges have you had to overcome?</li>
+    <li>What did you realize wasn&rsquo;t going to work?</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <img class="mark" src="assets/logo.png" alt="PageLines logo">
+  <h1>Thank you for coming!</h1>
+  <p class="sub">Asymmetric Indianapolis</p>
+</section>
+
+<div class="count"></div>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const count = document.querySelector('.count');
+  let i = 0;
+
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    document.body.classList.toggle('on-cover', i === 0);
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key.toLowerCase() === 'f') {
+      document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    }
+  });
+  addEventListener('click', e => show(i + (e.clientX < innerWidth * 0.25 ? -1 : 1)));
+  addEventListener('hashchange', () => show((parseInt(location.hash.slice(1), 10) || 1) - 1));
+
+  // Swap a text wordmark for a real logo when assets/<name>.svg or .png exists.
+  document.querySelectorAll('[data-logo]').forEach(box => {
+    const tryNext = exts => {
+      if (!exts.length) return;
+      const img = new Image();
+      img.alt = box.textContent.trim() + ' logo';
+      img.onload = () => box.replaceChildren(img);
+      img.onerror = () => tryNext(exts.slice(1));
+      img.src = 'assets/' + box.dataset.logo + '.' + exts[0];
+    };
+    tryNext(['svg', 'png']);
+  });
+
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>
