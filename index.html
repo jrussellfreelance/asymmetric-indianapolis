@@ -30,10 +30,11 @@
   .cover img { width: 100%; height: 100%; object-fit: cover; }
 
   .logos { display: flex; align-items: center; justify-content: center; gap: 6vw; flex-wrap: wrap; }
-  .partner { display: flex; align-items: center; justify-content: center; min-width: 26vw; height: 26vh;
-    padding: 3vh 3vw; border: 1px solid var(--line); border-radius: 2.4vh; }
-  .partner.solo { min-width: 44vw; height: 34vh; }
-  .partner img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .partner { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3vh;
+    min-width: 26vw; }
+  .partner.solo { width: 52vw; height: 22vh; }
+  .partner img { height: 20vh; width: auto; max-width: 100%; object-fit: contain; }
+  .partner.solo img { height: 100%; }
   .partner .wordmark { font-size: 5.4vh; font-weight: 700; letter-spacing: -.03em; }
   .partner.solo .wordmark { font-size: 8.5vh; }
   .url { font-size: 2.4vh; color: var(--muted); margin-top: 2vh; }
@@ -77,11 +78,11 @@
   <h1>Other Events &amp; Communities</h1>
   <div class="logos">
     <div>
-      <div class="partner" data-logo="aicollective"><span class="wordmark">The AI Collective</span></div>
+      <div class="partner" data-logo="aicollective" data-keep-name><span class="wordmark">The AI Collective</span></div>
       <p class="url">aicollective.com</p>
     </div>
     <div>
-      <div class="partner" data-logo="operateagentic"><span class="wordmark">Operate Agentic</span></div>
+      <div class="partner" data-logo="operateagentic" data-keep-name><span class="wordmark">Operate Agentic</span></div>
       <p class="url">operateagentic.com</p>
     </div>
   </div>
@@ -137,13 +138,13 @@
   addEventListener('click', e => show(i + (e.clientX < innerWidth * 0.25 ? -1 : 1)));
   addEventListener('hashchange', () => show((parseInt(location.hash.slice(1), 10) || 1) - 1));
 
-  // Swap a text wordmark for a real logo when assets/<name>.svg or .png exists.
+  // Show assets/<name>.svg or .png when it exists: above the name if data-keep-name, else replacing it.
   document.querySelectorAll('[data-logo]').forEach(box => {
     const tryNext = exts => {
       if (!exts.length) return;
       const img = new Image();
       img.alt = box.textContent.trim() + ' logo';
-      img.onload = () => box.replaceChildren(img);
+      img.onload = () => 'keepName' in box.dataset ? box.prepend(img) : box.replaceChildren(img);
       img.onerror = () => tryNext(exts.slice(1));
       img.src = 'assets/' + box.dataset.logo + '.' + exts[0];
     };
