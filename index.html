@@ -9,20 +9,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --ink: #0b1220; --muted: #4b5563; --line: #e5e7eb; }
+  :root { --bg: #eceef1; --ink: #0b1220; --muted: #4b5563; --line: #e5e7eb; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; overflow: hidden; background: #fff; color: var(--ink);
+  html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--ink);
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased; }
   .slide { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
     justify-content: center; text-align: center; gap: 5vh; padding: 8vh 8vw;
-    background: #fff; opacity: 0; visibility: hidden; z-index: 1;
+    background: var(--bg); opacity: 0; visibility: hidden; z-index: 1;
     transition: opacity 0s .3s, visibility 0s .3s; }
   .slide.active { opacity: 1; visibility: visible; z-index: 2; transition: opacity .3s ease; }
   .eyebrow { font-size: 2.2vh; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
   h1 { font-size: 10vh; font-weight: 600; letter-spacing: -.035em; line-height: 1.02; }
   h1.h-small { font-size: 6.5vh; letter-spacing: -.025em; }
   .sub { font-size: 3.4vh; color: var(--muted); font-weight: 400; }
+  .mark, .corner { mix-blend-mode: multiply; }
   .mark { height: 26vh; width: auto; }
   .mark.small { height: 15vh; }
   .corner { position: absolute; top: 5vh; left: 5vh; height: 6vh; }
@@ -40,7 +41,7 @@
   .partner.solo .wordmark { font-size: 8.5vh; }
   .url { font-size: 2.4vh; color: var(--muted); margin-top: 2vh; }
 
-  .qr { height: 46vh; width: auto; }
+  .qr { height: 46vh; width: auto; padding: 2.5vh; background: #fff; border-radius: 2.4vh; }
 
   ul { list-style: none; text-align: left; display: flex; flex-direction: column; gap: 2.6vh; }
   li { font-size: 4vh; font-weight: 500; padding-left: 4.5vh; position: relative; }
